@@ -8,12 +8,12 @@
     "workers/*"
   ],
   "scripts": {
-    "dev:web": "npm --workspace apps/web run dev",
-    "build:web": "npm --workspace apps/web run build",
-    "typecheck": "tsc --noEmit",
-    "build:bia-bazi": "npm --workspace apps/web run build",
-    "deploy:bia-bazi": "npm --workspace apps/web run build && npm --workspace workers/game-room run deploy",
-    "migrate:remote": "wrangler d1 migrations apply bia-bazi --remote --config workers/game-room/wrangler.toml",
-    "migrate:list": "wrangler d1 migrations list bia-bazi --remote --config workers/game-room/wrangler.toml"
+    "dev:web": "cd apps/web && bun run dev",
+    "build:web": "cd apps/web && bun run build",
+    "typecheck": "bunx tsc --noEmit",
+    "build:bia-bazi": "cd apps/web && bun run build",
+    "deploy:bia-bazi": "cd apps/web && bun run build && cd ../../workers/game-room && bunx wrangler deploy",
+    "migrate:remote": "bunx wrangler d1 migrations apply bia-bazi --remote --config workers/game-room/wrangler.toml",
+    "migrate:list": "bunx wrangler d1 migrations list bia-bazi --remote --config workers/game-room/wrangler.toml"
   }
 }
