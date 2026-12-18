@@ -15,7 +15,7 @@ export function TaxiFareEditor(){
  const addRow=()=>setRows(c=>[...c,newRow()]); const removeRow=(id:string)=>setRows(c=>c.filter(r=>r.id!==id));
  const addField=()=>{const name=window.prompt("نام فیلد جدید را وارد کنید:");if(!name?.trim())return;setCustomFields(c=>[...c,{id:`custom-${Date.now()}`,name:name.trim(),enabled:true}])};
  const removeField=(id:string)=>{setCustomFields(c=>c.filter(f=>f.id!==id));setRows(c=>c.map(r=>{const custom={...r.custom};delete custom[id];return{...r,custom}}))};
- const importExcel=async(file?:File)=>{if(!file)return;try{const x=await importTaxiFareExcel(file);setRows(x.rows);setCustomFields(x.customFields)}catch(e){console.error(e);alert("خواندن فایل Excel انجام نشد.")}finally{if(fileRef.current)fileRef.current.value=""}};
+ const importExcel=async(file?:File)=>{if(!file)return;try{const x=await importTaxiFareExcel(file);setRows(x.rows);setCustomFields(x.customFields)}catch(e){console.error(e);alert(e instanceof Error ? `ورود فایل ناموفق بود: ${e.message}` : "ورود فایل ناموفق بود؛ فرمت و ساختار فایل را بررسی کنید.")}finally{if(fileRef.current)fileRef.current.value=""}};
  const saveNow=()=>{saveTaxiFareState({rows,customFields,settings});alert("اطلاعات با موفقیت ذخیره شد.");};
  const print=()=>{setPrinting(true);window.setTimeout(()=>{window.print();window.setTimeout(()=>setPrinting(false),300)},80)};
  const reset=()=>{if(!confirm("همه اطلاعات جدول حذف شود؟"))return;clearTaxiFareState();setRows([]);setCustomFields([]);setSettings(DEFAULT_TAXI_FARE_SETTINGS)};
