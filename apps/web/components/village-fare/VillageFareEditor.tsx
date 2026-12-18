@@ -60,7 +60,7 @@ export function VillageFareEditor() {
       setCustomFields(x.customFields);
     } catch (e) {
       console.error(e);
-      alert("خواندن فایل Excel انجام نشد.");
+      alert(e instanceof Error ? `ورود فایل ناموفق بود: ${e.message}` : "ورود فایل ناموفق بود؛ فرمت و ساختار فایل را بررسی کنید.");
     } finally {
       if (fileRef.current) fileRef.current.value = "";
     }
